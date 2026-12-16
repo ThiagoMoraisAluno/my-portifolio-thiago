@@ -13,7 +13,7 @@ import { siteConfig } from '@/lib/site-config';
 import { anybody, mohave, outfit } from '../fonts';
 import '../globals.css';
 
-type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+type Props = { children: ReactNode; modal: ReactNode; params: Promise<{ locale: string }> };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   };
 }
 
-export default async function LocaleLayout({ children, params }: Props) {
+export default async function LocaleLayout({ children, modal, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -63,6 +63,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <main id="conteudo">{children}</main>
             <Footer />
             <MobileNav />
+            {modal}
           </Providers>
         </NextIntlClientProvider>
       </body>
