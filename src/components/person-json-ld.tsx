@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
+import type { Locale } from '@/i18n/routing';
 import { localizedUrl } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
-export async function PersonJsonLd({ locale }: { locale: string }) {
+export async function PersonJsonLd({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'Metadata' });
   const data = {
     '@context': 'https://schema.org',

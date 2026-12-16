@@ -69,7 +69,7 @@ export function LatestWorks({ projects }: { projects: ProjectSummary[] }) {
                       onClick={() => emblaApi?.scrollTo(index)}
                       aria-label={t('goTo', { index: index + 1 })}
                       aria-current={index === selected ? 'true' : undefined}
-                      className="h-2 w-2 rounded-full bg-fg-smooth transition-[width,background-color] duration-300 ease-out aria-[current=true]:w-10 aria-[current=true]:bg-fg dark:aria-[current=true]:bg-primary"
+                      className="relative h-2 w-2 rounded-full before:absolute before:-inset-2 before:content-[''] bg-fg-smooth transition-[width,background-color] duration-300 ease-out aria-[current=true]:w-10 aria-[current=true]:bg-fg dark:aria-[current=true]:bg-primary"
                     />
                   </li>
                 ))}
