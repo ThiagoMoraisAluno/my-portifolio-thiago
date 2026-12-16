@@ -16,8 +16,8 @@ test('modal opened after a section link closes and releases the page', async ({ 
   await page.goto('/pt');
   await page.locator('.site-header').getByRole('link', { name: 'Projetos' }).click();
   await expect(page).toHaveURL(/\/pt#projetos$/);
-  await page.getByRole('link', { name: /Projeto exemplo/ }).first().click();
-  const dialog = page.getByRole('dialog', { name: 'Projeto exemplo' });
+  await page.getByRole('link', { name: /Sua Proteção/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Sua Proteção | Reparo Certo' });
   await expect(dialog).toBeVisible();
   await expect(page.locator('html')).toHaveClass(/lenis-stopped/);
   await dialog.getByRole('button', { name: 'Fechar' }).click();

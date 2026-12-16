@@ -30,8 +30,9 @@ export function Hero() {
             <p className="font-label text-2xl uppercase leading-tight">{t('greeting')}</p>
           </div>
 
-          <div>
-            <h1 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-tight">
+          <div className="@container">
+            {/* A partir de sm cada linha fica inteira: a fonte acompanha a largura da coluna (8.2cqi ≈ linha mais longa). */}
+            <h1 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-tight sm:whitespace-nowrap sm:text-[min(5.5rem,8.2cqi)]">
               <span className="hero-item hero-gradient-text block w-fit" style={step(1)}>
                 {t('titleLine1')}
               </span>

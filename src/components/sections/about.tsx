@@ -1,5 +1,4 @@
 import { ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { FaLinkedin } from 'react-icons/fa6';
 import { AnchorLink } from '@/components/motion/anchor-link';
@@ -9,6 +8,9 @@ import { Container } from '@/components/ui/container';
 import { SectionLabel } from '@/components/ui/section-label';
 import { siteConfig } from '@/lib/site-config';
 import { STACK } from '@/lib/stack';
+import { AboutIllustration } from './about-illustration';
+
+const PARAGRAPHS = ['p1', 'p2', 'p3', 'p4'] as const;
 
 export function About() {
   const t = useTranslations('About');
@@ -18,21 +20,16 @@ export function About() {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="relative mx-auto w-full max-w-md">
-            <Image
-              src="/images/about.png"
-              alt={t('photoAlt')}
-              width={1024}
-              height={1024}
-              sizes="(min-width: 1024px) 28rem, 90vw"
-              className="h-auto w-full"
-            />
+            <AboutIllustration />
           </Reveal>
 
           <Reveal delay={0.05} className="flex flex-col gap-5">
             <h2 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-tight">{t('title')}</h2>
-            <p className="text-lg leading-relaxed text-fg-smooth">{t('p1')}</p>
-            <p className="text-lg leading-relaxed text-fg-smooth">{t('p2')}</p>
-            <p className="text-lg leading-relaxed text-fg-smooth">{t('p3')}</p>
+            {PARAGRAPHS.map((key) => (
+              <p key={key} className="text-lg leading-relaxed text-fg-smooth">
+                {t.rich(key, { strong: (chunks) => <strong className="font-semibold text-fg">{chunks}</strong> })}
+              </p>
+            ))}
           </Reveal>
         </div>
 
@@ -42,10 +39,10 @@ export function About() {
             {STACK.map(({ name, Icon }) => (
               <li
                 key={name}
-                className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-fg-faint transition-colors duration-200 hover:border-primary"
+                className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl sm:gap-2 border border-fg-faint transition-colors duration-200 hover:border-primary"
               >
                 <Icon className="size-7" aria-hidden />
-                <span className="px-1 text-center text-[0.7rem] leading-tight text-fg-smooth">{name}</span>
+                <span className="px-1 text-center text-[0.7rem] leading-none text-fg-smooth sm:leading-tight">{name}</span>
               </li>
             ))}
           </ul>

@@ -35,8 +35,7 @@
     "title": "Latest works",
     "seeMore": "See more",
     "previous": "Previous projects",
-    "next": "Next projects",
-    "goTo": "Go to group {index}"
+    "next": "Next projects"
   },
   "Stack": {
     "label": "Technologies I use"
@@ -44,9 +43,12 @@
   "About": {
     "title": "Logic, product and code",
     "photoAlt": "Thiago Morais at work",
-    "p1": "I'm Thiago Morais, a software architect and creative dev. I build complete web products: from the database and APIs to the interface your customers use.",
-    "p2": "I work with Next.js, React, TypeScript and Node.js, focused on performance, clean code and an experience that converts.",
-    "p3": "If you need a landing page, a website, a system or an automation that takes manual work off your day, let's talk.",
+    "logic": "Logic",
+    "creativity": "Creativity",
+    "p1": "Hi, I'm Thiago Morais, a <strong>full stack developer with 6 years of experience</strong> building digital products and experiences. I combine technology, creativity and strategic vision to turn ideas into modern solutions that help businesses grow and stand out online.",
+    "p2": "I specialize in building websites, platforms and custom systems, creating experiences that are intuitive, visually appealing and designed to work flawlessly on any device. I believe a good project goes far beyond looks: it has to solve problems, make everyday work easier and deliver results.",
+    "p3": "My commitment is to bring quality, attention to detail and innovation to every project, turning challenges into digital solutions that make a difference.",
+    "p4": "<strong>Have an idea in mind? Let's build something extraordinary together!</strong>",
     "toolsLabel": "Tools and stacks",
     "contact": "Contact",
     "linkedin": "LinkedIn"

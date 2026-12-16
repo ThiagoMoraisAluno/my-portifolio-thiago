@@ -14,7 +14,6 @@
     "placeholders": "node scripts/make-placeholders.mjs"
   },
   "dependencies": {
-    "embla-carousel-react": "^8.6.0",
     "lenis": "^1.3.30",
     "lucide-react": "^1.93.0",
     "motion": "^15.0.3",

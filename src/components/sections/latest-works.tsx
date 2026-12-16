@@ -1,91 +1,113 @@
 'use client';
 
-import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { useCallback, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '@/components/motion/reveal';
-import { ProjectCard } from '@/components/project/project-card';
-import { buttonClasses, buttonIconClasses } from '@/components/ui/button';
+import { Tag } from '@/components/ui/tag';
+import { buttonClasses } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { Link } from '@/i18n/navigation';
 import type { ProjectSummary } from '@/lib/projects';
 
-const SLIDE_SIZES = '(min-width: 1024px) 40vw, (min-width: 768px) 48vw, 85vw';
-const arrowClasses =
-  'grid size-12 place-items-center rounded-xl border-2 border-fg bg-bg shadow-[0_6px_0_0_var(--fg)] transition-[translate,box-shadow] duration-120 ease-out active:translate-y-1.5 active:shadow-none disabled:opacity-30';
-
+/**
+ * Carrossel dos últimos trabalhos, como na referência: cards encavalados em 84%,
+ * o ativo em tamanho cheio com título e tags; as setas e as bolinhas trocam o ativo
+ * (dando a volta nas pontas) e centralizam a rolagem nele.
+ */
 export function LatestWorks({ projects }: { projects: ProjectSummary[] }) {
   const t = useTranslations('Works');
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' });
+  const listRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+  const count = projects.length;
 
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      if (!emblaApi) return () => {};
-      emblaApi.on('select', onChange).on('reInit', onChange);
-      return () => {
-        emblaApi.off('select', onChange).off('reInit', onChange);
-      };
-    },
-    [emblaApi],
-  );
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.children[active] as HTMLElement | undefined;
+    if (!list || !item) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({
+      left: item.offsetLeft + item.offsetWidth / 2 - list.clientWidth / 2,
+      behavior: reduce ? 'auto' : 'smooth',
+    });
+  }, [active]);
 
-  const canPrev = useSyncExternalStore(subscribe, () => emblaApi?.canScrollPrev() ?? false, () => false);
-  const canNext = useSyncExternalStore(subscribe, () => emblaApi?.canScrollNext() ?? false, () => false);
-  const selected = useSyncExternalStore(subscribe, () => emblaApi?.selectedScrollSnap() ?? 0, () => 0);
-  const snapCount = useSyncExternalStore(subscribe, () => emblaApi?.scrollSnapList().length ?? 0, () => 0);
-  const hasNav = canPrev || canNext;
+  const go = (step: number) => setActive((current) => (current + step + count) % count);
+
+  const arrows =
+    count > 1 ? (
+      <div className="works-arrows">
+        <button type="button" onClick={() => go(-1)} aria-label={t('previous')} className={buttonClasses('icon')}>
+          <ArrowLeft className="size-6" aria-hidden />
+        </button>
+        <button type="button" onClick={() => go(1)} aria-label={t('next')} className={buttonClasses('icon')}>
+          <ArrowRight className="size-6" aria-hidden />
+        </button>
+      </div>
+    ) : null;
 
   return (
     <section id="projetos" className="relative py-24">
-      <Container className="relative lg:pl-24">
-        <h2 className="mb-10 text-center font-display text-4xl font-bold uppercase lg:absolute lg:left-10 lg:top-0 lg:mb-0 lg:rotate-180 lg:[writing-mode:vertical-rl]">
-          {t('title')}
-        </h2>
+      <h2 className="works-title font-display text-4xl font-bold uppercase">{t('title')}</h2>
 
-        <Reveal>
-          <div ref={emblaRef} className="overflow-hidden">
-            <ul className="flex gap-6">
-              {projects.map((project) => (
-                <li key={project.slug} className="min-w-0 shrink-0 grow-0 basis-[85%] md:basis-[48%] lg:basis-[40%]">
-                  <ProjectCard project={project} sizes={SLIDE_SIZES} headingLevel="h3" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-          {hasNav ? (
-            <div className="flex items-center gap-4">
-              <button type="button" onClick={() => emblaApi?.scrollPrev()} disabled={!canPrev} aria-label={t('previous')} className={arrowClasses}>
-                <ArrowLeft className="size-5" aria-hidden />
-              </button>
-              <ol className="flex items-center gap-2">
-                {Array.from({ length: snapCount }, (_, index) => (
-                  <li key={index}>
-                    <button
-                      type="button"
-                      onClick={() => emblaApi?.scrollTo(index)}
-                      aria-label={t('goTo', { index: index + 1 })}
-                      aria-current={index === selected ? 'true' : undefined}
-                      className="relative h-2 w-2 rounded-full before:absolute before:-inset-2 before:content-[''] bg-fg-smooth transition-[width,background-color] duration-300 ease-out aria-[current=true]:w-10 aria-[current=true]:bg-fg dark:aria-[current=true]:bg-primary"
+      <Reveal className="relative">
+        <ul ref={listRef} className="works-list">
+          {projects.map((project, index) => (
+            <li key={project.slug} className="works-item">
+              <article className="works-card" data-active={index === active || undefined}>
+                <Link href={`/projetos/${project.slug}`} scroll={false} className="block rounded-xl">
+                  <div className="works-cover">
+                    <Image
+                      src={project.cover}
+                      alt=""
+                      sizes="380px"
+                      placeholder="blur"
+                      className="aspect-square w-full object-cover"
                     />
-                  </li>
-                ))}
-              </ol>
-              <button type="button" onClick={() => emblaApi?.scrollNext()} disabled={!canNext} aria-label={t('next')} className={arrowClasses}>
-                <ArrowRight className="size-5" aria-hidden />
-              </button>
-            </div>
-          ) : (
-            <span />
-          )}
-          <Link href="/projetos" className={buttonClasses()}>
-            {t('seeMore')}
-            <ArrowRight className={buttonIconClasses} aria-hidden />
-          </Link>
-        </div>
+                  </div>
+                  <div className="works-info">
+                    <h3 className="mb-2 mt-5 font-display text-xl font-semibold leading-7">{project.summary}</h3>
+                    <p className="py-1 text-sm uppercase text-fg-smooth">{project.title}</p>
+                  </div>
+                </Link>
+                <ul className="works-info my-5 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>
+                      <Tag>{tag}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <div className="max-sm:hidden">{arrows}</div>
+      </Reveal>
+
+      <Container className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:gap-10">
+        <div className="contents sm:hidden">{arrows}</div>
+        {count > 1 ? (
+          <ol className="flex items-center gap-3 sm:gap-5">
+            {projects.map((project, index) => (
+              <li key={project.slug}>
+                <button
+                  type="button"
+                  onClick={() => setActive(index)}
+                  aria-label={project.title}
+                  aria-current={index === active ? 'true' : undefined}
+                  className="works-bullet"
+                />
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <span />
+        )}
+        <Link href="/projetos" className={buttonClasses('outline')}>
+          {t('seeMore')}
+          <ArrowRight className="size-5" aria-hidden />
+        </Link>
       </Container>
     </section>
   );

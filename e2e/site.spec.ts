@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function openProjectModal(page: Page) {
   await page.goto('/pt');
-  const card = page.getByRole('link', { name: /Projeto exemplo/ }).first();
+  const card = page.getByRole('link', { name: /Sua Proteção/ }).first();
   await card.click();
-  await expect(page).toHaveURL(/\/pt\/projetos\/projeto-exemplo$/);
-  const dialog = page.getByRole('dialog', { name: 'Projeto exemplo' });
+  await expect(page).toHaveURL(/\/pt\/projetos\/sua-protecao$/);
+  const dialog = page.getByRole('dialog', { name: 'Sua Proteção | Reparo Certo' });
   await expect(dialog).toBeVisible();
   return { card, dialog };
 }
@@ -77,9 +77,9 @@ test('browser back closes the modal', async ({ page }) => {
 });
 
 test('direct access to a project renders the full page', async ({ page }) => {
-  await page.goto('/pt/projetos/projeto-exemplo');
+  await page.goto('/pt/projetos/sua-protecao');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 1, name: 'Projeto exemplo' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Sua Proteção | Reparo Certo' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Voltar aos projetos' })).toBeVisible();
 });
 
@@ -109,11 +109,11 @@ test('unknown path returns a localized 404 without the site header', async ({ pa
 });
 
 test('switching language on a full project page stays on the full page', async ({ page }) => {
-  await page.goto('/pt/projetos/projeto-exemplo');
+  await page.goto('/pt/projetos/sua-protecao');
   await page.getByRole('button', { name: /Idioma/ }).click();
   await page.getByRole('link', { name: 'English' }).click();
-  await expect(page).toHaveURL(/\/en\/projetos\/projeto-exemplo$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Sample project' })).toBeVisible();
+  await expect(page).toHaveURL(/\/en\/projetos\/sua-protecao$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Sua Proteção | Reparo Certo' })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
@@ -128,17 +128,17 @@ test('hovering the header logo reveals the brand name', async ({ page }) => {
 
 test('the project modal uses the project title and the real canonical', async ({ page }) => {
   await page.goto('/pt');
-  await page.getByRole('link', { name: /Projeto exemplo/ }).first().click();
-  await expect(page.getByRole('dialog', { name: 'Projeto exemplo' })).toBeVisible();
-  await expect(page).toHaveTitle(/^Projeto exemplo/);
+  await page.getByRole('link', { name: /Sua Proteção/ }).first().click();
+  await expect(page.getByRole('dialog', { name: 'Sua Proteção | Reparo Certo' })).toBeVisible();
+  await expect(page).toHaveTitle(/^Sua Proteção/);
 });
 
 test('closing the modal after using a section link returns to a usable page', async ({ page }) => {
   await page.goto('/pt');
   await page.locator('.site-header').getByRole('link', { name: 'Projetos' }).click();
   await expect(page).toHaveURL(/\/pt#projetos$/);
-  await page.getByRole('link', { name: /Projeto exemplo/ }).first().click();
-  const dialog = page.getByRole('dialog', { name: 'Projeto exemplo' });
+  await page.getByRole('link', { name: /Sua Proteção/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Sua Proteção | Reparo Certo' });
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/\/pt#projetos$/);

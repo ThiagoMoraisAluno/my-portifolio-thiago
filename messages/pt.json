@@ -35,8 +35,7 @@
     "title": "Últimos trabalhos",
     "seeMore": "Ver mais",
     "previous": "Projetos anteriores",
-    "next": "Próximos projetos",
-    "goTo": "Ir para o grupo {index}"
+    "next": "Próximos projetos"
   },
   "Stack": {
     "label": "Tecnologias que uso"
@@ -44,9 +43,12 @@
   "About": {
     "title": "Lógica, produto e código",
     "photoAlt": "Thiago Morais trabalhando",
-    "p1": "Sou Thiago Morais, arquiteto de software e dev criativo. Construo produtos web completos: do banco de dados e das APIs até a interface que o seu cliente usa.",
-    "p2": "Trabalho com Next.js, React, TypeScript e Node.js, com foco em performance, código limpo e uma experiência que converte.",
-    "p3": "Se você precisa de uma landing page, um site, um sistema ou uma automação que tire trabalho manual do seu dia, vamos conversar.",
+    "logic": "Lógica",
+    "creativity": "Criatividade",
+    "p1": "Olá, eu sou Thiago Morais, <strong>desenvolvedor full stack com 6 anos de experiência</strong> na criação de produtos e experiências digitais. Uno tecnologia, criatividade e visão estratégica para transformar ideias em soluções modernas que ajudam empresas a crescer e se destacar no ambiente digital.",
+    "p2": "Sou especializado no desenvolvimento de sites, plataformas e sistemas personalizados, criando experiências intuitivas, visualmente atraentes e pensadas para funcionar perfeitamente em qualquer dispositivo. Acredito que um bom projeto vai muito além da aparência: ele precisa resolver problemas, facilitar o dia a dia e gerar resultados.",
+    "p3": "Meu compromisso é unir qualidade, atenção aos detalhes e inovação em cada projeto, transformando desafios em soluções digitais que fazem a diferença.",
+    "p4": "<strong>Tem uma ideia em mente? Vamos criar algo extraordinário juntos!</strong>",
     "toolsLabel": "Ferramentas e stacks",
     "contact": "Contato",
     "linkedin": "LinkedIn"

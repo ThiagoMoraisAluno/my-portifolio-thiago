@@ -379,6 +379,10 @@ html {
   }
 
   @media (hover: hover) and (pointer: fine) and ((width < 768px) or (width >= 1024px)) {
+    /* A área do nome também responde ao mouse, mesmo com ele ainda invisível. */
+    .logo-wordmark {
+      pointer-events: auto;
+    }
     .logo-link:hover .logo-wordmark {
       opacity: 1;
       translate: 0 -50%;
@@ -395,6 +399,146 @@ html {
       opacity: 1;
       translate: none;
       font-size: clamp(1rem, 5vw, 1.375rem);
+    }
+  }
+
+  /* Últimos trabalhos: valores da referência (cards de 380px encavalados, 84% fora de foco, 0,4s ease). */
+  .works-title {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+  .works-list {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding-inline: calc(3% + 20px);
+    /* Espaço para o card que desce no hover não ser cortado pela rolagem horizontal. */
+    padding-bottom: 5vh;
+    scrollbar-width: none;
+  }
+  .works-list::-webkit-scrollbar {
+    display: none;
+  }
+  .works-item {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 380px;
+    margin-inline: -12px;
+  }
+  .works-card {
+    position: relative;
+    z-index: 1;
+    display: block;
+    scale: 0.84;
+    transition:
+      scale 400ms ease,
+      translate 400ms ease;
+  }
+  .works-card[data-active] {
+    z-index: 2;
+    scale: 1;
+  }
+  .works-cover {
+    overflow: hidden;
+    border: 1px solid var(--fg-smooth);
+    border-radius: 12px;
+    background-color: var(--bg);
+    box-shadow: 0 12px 20px 0 var(--bg);
+    transition: box-shadow 400ms ease;
+  }
+  /* A sombra enorme na cor do fundo escurece os cards vizinhos e destaca o ativo. */
+  .works-card[data-active] .works-cover,
+  .works-card:focus-within .works-cover {
+    box-shadow: 0 40px 80px 80px var(--bg);
+  }
+  .works-info {
+    opacity: 0;
+    translate: 0 -40px;
+    transition:
+      opacity 400ms ease,
+      translate 400ms ease;
+  }
+  .works-card[data-active] .works-info,
+  .works-card:focus-within .works-info {
+    opacity: 1;
+    translate: none;
+  }
+  .works-card:focus-within {
+    z-index: 4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .works-item:hover .works-card:not([data-active]) {
+      z-index: 4;
+      translate: 0 5vh;
+    }
+    .works-item:hover .works-cover {
+      box-shadow: 0 40px 80px 80px var(--bg);
+    }
+    .works-item:hover .works-info {
+      opacity: 1;
+      translate: none;
+    }
+  }
+  .works-arrows {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .works-bullet {
+    position: relative;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 40px;
+    background-color: var(--fg-faint);
+    transition:
+      width 400ms ease,
+      background-color 400ms ease;
+  }
+  .works-bullet::before {
+    position: absolute;
+    inset: -8px;
+    content: '';
+  }
+  .works-bullet:hover {
+    background-color: var(--fg-smooth);
+  }
+  .works-bullet[aria-current='true'] {
+    background-color: var(--primary);
+  }
+  @media (min-width: 640px) {
+    .works-title {
+      position: absolute;
+      top: 6rem;
+      left: 2.5rem;
+      z-index: 4;
+      margin: 0;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+    }
+    .works-list {
+      padding-inline: 140px;
+    }
+    .works-item {
+      margin-inline: -28px;
+    }
+    /* Setas sobre os cards, alinhadas ao meio da capa ativa (380px). */
+    .works-arrows {
+      position: absolute;
+      top: calc(190px - 2rem);
+      left: 0;
+      z-index: 5;
+      padding-inline: 2.5rem;
+      pointer-events: none;
+    }
+    .works-arrows > * {
+      pointer-events: auto;
+    }
+    .works-bullet[aria-current='true'] {
+      width: 48px;
     }
   }
 
@@ -483,6 +627,28 @@ html {
   .project-modal[open]::backdrop {
     opacity: 0;
   }
+}
+
+/* Personagens do Sobre, com os mesmos tempos e curvas da referência. Só com movimento permitido. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-logic {
+    transform-origin: 60% 30%;
+    animation: about-sway 2s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite alternate both;
+  }
+  .about-creativity {
+    animation: about-float 1s ease-in-out infinite alternate both;
+  }
+}
+
+@keyframes about-sway {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* 8px e -24px sobre um personagem de 168px na referência, em % da altura para acompanhar o tamanho. */
+@keyframes about-float {
+  from { transform: translateY(4.8%); }
+  to { transform: translateY(-14.3%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

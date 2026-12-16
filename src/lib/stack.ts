@@ -1,6 +1,9 @@
 import type { IconType } from 'react-icons';
+import { GrOracle } from 'react-icons/gr';
 import {
+  SiAngular,
   SiDocker,
+  SiDotnet,
   SiExpress,
   SiFigma,
   SiGit,
@@ -16,7 +19,10 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiVuedotjs,
 } from 'react-icons/si';
+// O Simple Icons não tem mais C# nem Oracle; ASP.NET Core não tem ícone próprio (usa o de API).
+import { TbApi, TbBrandCSharp } from 'react-icons/tb';
 
 export type StackItem = { name: string; Icon: IconType; featured: boolean };
 
@@ -38,6 +44,12 @@ export const STACK: readonly StackItem[] = [
   { name: 'Git', Icon: SiGit, featured: false },
   { name: 'GitHub', Icon: SiGithub, featured: false },
   { name: 'Figma', Icon: SiFigma, featured: false },
+  { name: 'C#', Icon: TbBrandCSharp, featured: false },
+  { name: '.NET', Icon: SiDotnet, featured: false },
+  { name: 'ASP.NET Core Web API', Icon: TbApi, featured: false },
+  { name: 'Angular', Icon: SiAngular, featured: false },
+  { name: 'Vue', Icon: SiVuedotjs, featured: false },
+  { name: 'Oracle', Icon: GrOracle, featured: false },
 ];
 
 export const FEATURED_STACK = STACK.filter((item) => item.featured);
