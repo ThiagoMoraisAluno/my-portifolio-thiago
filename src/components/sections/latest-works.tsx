@@ -13,7 +13,7 @@ import type { ProjectSummary } from '@/lib/projects';
 
 const SLIDE_SIZES = '(min-width: 1024px) 40vw, (min-width: 768px) 48vw, 85vw';
 const arrowClasses =
-  'grid size-12 place-items-center rounded-xl border-2 border-fg bg-bg shadow-[0_6px_0_0_var(--fg)] transition-[transform,box-shadow] duration-120 ease-out active:translate-y-1.5 active:shadow-none disabled:opacity-30';
+  'grid size-12 place-items-center rounded-xl border-2 border-fg bg-bg shadow-[0_6px_0_0_var(--fg)] transition-[translate,box-shadow] duration-120 ease-out active:translate-y-1.5 active:shadow-none disabled:opacity-30';
 
 export function LatestWorks({ projects }: { projects: ProjectSummary[] }) {
   const t = useTranslations('Works');

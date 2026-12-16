@@ -63,7 +63,7 @@ export function LocaleSwitcher() {
         id={listId}
         data-open={open}
         inert={!open}
-        className="absolute right-0 top-full mt-2 min-w-36 origin-top-right rounded-xl border border-fg-faint bg-bg p-1 shadow-lg transition-[opacity,transform] duration-180 ease-out data-[open=false]:pointer-events-none data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=false]:duration-120"
+        className="absolute right-0 top-full mt-2 min-w-36 origin-top-right rounded-xl border border-fg-faint bg-bg p-1 shadow-lg transition-[opacity,scale] duration-180 ease-out data-[open=false]:pointer-events-none data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=false]:duration-120"
       >
         {routing.locales.map((locale) => (
           <li key={locale}>
@@ -71,6 +71,7 @@ export function LocaleSwitcher() {
               href={pathname}
               locale={locale}
               replace
+              prefetch={false}
               lang={LOCALE_META[locale].htmlLang}
               aria-current={locale === current ? 'true' : undefined}
               onClick={(event) => onSelect(event, locale)}

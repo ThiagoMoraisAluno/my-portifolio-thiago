@@ -1,7 +1,7 @@
 type ButtonVariant = 'primary' | 'inverse';
 
 const base =
-  'group mb-2 inline-flex items-center gap-3 rounded-xl border-2 px-6 py-3 font-label text-base font-semibold uppercase tracking-wide transition-[transform,box-shadow] duration-120 ease-out active:translate-y-2 active:shadow-none';
+  'group mb-2 inline-flex items-center gap-3 rounded-xl border-2 px-6 py-3 font-label text-base font-semibold uppercase tracking-wide transition-[translate,box-shadow] duration-120 ease-out active:translate-y-2 active:shadow-none';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'border-fg bg-bg text-fg shadow-[0_8px_0_0_var(--fg)]',
