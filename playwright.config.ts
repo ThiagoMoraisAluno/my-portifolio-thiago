@@ -16,5 +16,13 @@ export default defineConfig({
     timeout: 240_000,
     reuseExistingServer: !process.env.CI,
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /motion\.spec\.ts/ },
+    // Caminho com movimento ligado: Lenis, âncoras e modal.
+    {
+      name: 'chromium-motion',
+      use: { ...devices['Desktop Chrome'], reducedMotion: 'no-preference' },
+      testMatch: /motion\.spec\.ts/,
+    },
+  ],
 });
