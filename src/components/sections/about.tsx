@@ -25,20 +25,29 @@ export function About() {
               sizes="(min-width: 1024px) 28rem, 90vw"
               className="rounded-3xl border border-fg-faint object-cover"
             />
-            <span className="absolute -left-4 top-10 rounded-full border-2 border-ink bg-primary px-4 py-2 font-label text-lg uppercase text-ink motion-safe:animate-float">
+            <span
+              aria-hidden="true"
+              className="absolute -left-4 top-10 rounded-full border-2 border-ink bg-primary px-4 py-2 font-label text-lg uppercase text-ink motion-safe:animate-float"
+            >
               {t('badgeCode')}
             </span>
-            <span className="absolute -right-4 bottom-16 rounded-full border-2 border-ink bg-paper px-4 py-2 font-label text-lg uppercase text-ink [animation-delay:-0.5s] motion-safe:animate-float">
+            <span
+              aria-hidden="true"
+              style={{ animationDelay: '-0.5s' }}
+              className="absolute -right-4 bottom-16 rounded-full border-2 border-ink bg-paper px-4 py-2 font-label text-lg uppercase text-ink motion-safe:animate-float"
+            >
               {t('badgeProduct')}
             </span>
             {/* Ilustrações flutuantes provisórias (PENDENTE spec §13: trocar pelas ilustrações próprias). */}
             <span
               aria-hidden
-              className="absolute -top-6 right-8 block size-14 rotate-12 rounded-2xl border-2 border-ink bg-secondary [animation-delay:-0.25s] motion-safe:animate-float"
+              style={{ animationDelay: '-0.25s' }}
+              className="absolute -top-6 right-8 block size-14 rotate-12 rounded-2xl border-2 border-ink bg-secondary motion-safe:animate-float"
             />
             <span
               aria-hidden
-              className="absolute -bottom-5 left-10 block size-10 rounded-full border-2 border-ink bg-primary [animation-delay:-0.75s] motion-safe:animate-float"
+              style={{ animationDelay: '-0.75s' }}
+              className="absolute -bottom-5 left-10 block size-10 rounded-full border-2 border-ink bg-primary motion-safe:animate-float"
             />
           </Reveal>
 
