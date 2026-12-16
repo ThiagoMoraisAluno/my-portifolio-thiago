@@ -1,0 +1,65 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { ReactNode } from 'react';
+import { Providers } from '@/components/providers';
+import { LOCALE_META, routing } from '@/i18n/routing';
+import { buildOpenGraph } from '@/lib/seo';
+import { siteConfig } from '@/lib/site-config';
+import { anybody, mohave, outfit } from '../fonts';
+import '../globals.css';
+
+type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: t('title'), template: `%s · ${siteConfig.name}` },
+    description: t('description'),
+    openGraph: buildOpenGraph({
+      base: siteConfig.url,
+      siteName: siteConfig.name,
+      locale,
+      title: t('title'),
+      description: t('description'),
+    }),
+  };
+}
+
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations('Nav');
+
+  return (
+    <html
+      lang={LOCALE_META[locale].htmlLang}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${anybody.variable} ${mohave.variable} ${outfit.variable}`}
+    >
+      <body>
+        <noscript>
+          <style>{'[data-reveal],[data-reveal] [style]{opacity:1!important;transform:none!important;filter:none!important}'}</style>
+        </noscript>
+        <NextIntlClientProvider>
+          <Providers>
+            <a href="#conteudo" className="skip-link">
+              {t('skip')}
+            </a>
+            <main id="conteudo">{children}</main>
+          </Providers>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

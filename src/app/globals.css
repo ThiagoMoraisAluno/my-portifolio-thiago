@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/* O plano e o spec em docs/ têm nomes de classes; não devem gerar CSS. */
+@source not "../../docs";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-fg-smooth: var(--fg-smooth);
+  --color-fg-faint: var(--fg-faint);
+  --color-ink: #131315;
+  --color-paper: #fafafa;
+  --font-display: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-mohave), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 1s ease-in-out infinite alternate;
+  --animate-rotate: rotate 4s linear infinite;
+  --animate-shake: shake 0.4s ease infinite;
+  --animate-calling: calling 2s ease infinite;
+  --animate-page-in: page-in 300ms var(--ease-out) both;
+
+  @keyframes marquee {
+    to { transform: translateX(calc(-100% - var(--marquee-gap, 3rem))); }
+  }
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+  }
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-0.04em, 0.04em) rotate(-1deg); }
+    50% { transform: translate(0.04em, -0.04em) rotate(1deg); }
+    75% { transform: translate(-0.04em, -0.04em) rotate(0deg); }
+  }
+  @keyframes calling {
+    0% { opacity: 1; transform: translateX(-6px); }
+    60% { opacity: 1; transform: translateX(3px); }
+    95% { opacity: 0; transform: translateX(10px); }
+    100% { opacity: 0; transform: translateX(-6px); }
+  }
+  @keyframes page-in {
+    from { opacity: 0; }
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+:root {
+  --primary: #8aed13;
+  --secondary: #5413ed;
+  --tertiary: #4c4c64;
+  --bg: #131315;
+  --fg: #fafafa;
+  --fg-smooth: rgba(251, 251, 255, 0.6);
+  --fg-faint: rgba(251, 251, 255, 0.1);
+  --focus: #8aed13;
+  --header-offset: 7rem;
+}
+
+.light {
+  --bg: #fafafa;
+  --fg: #131315;
+  --fg-smooth: rgba(12, 28, 37, 0.6);
+  --fg-faint: rgba(12, 28, 37, 0.1);
+  /* Verde sobre #fafafa não atinge 3:1, então no claro o anel de foco é escuro. */
+  --focus: #131315;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-offset);
+    color-scheme: dark;
+  }
+  html.light {
+    color-scheme: light;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  html.light body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0v40' fill='none' stroke='%230c1c25' stroke-opacity='.05'/%3E%3C/svg%3E");
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: #131315;
+  }
+  html:has(.project-modal[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    border-radius: 0.75rem;
+    background: var(--primary);
+    color: #131315;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Header: some ao rolar para baixo, volta ao rolar para cima, vira pílula fora do topo. */
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    padding: 1.5rem 1rem;
+    transition: transform 500ms var(--ease-drawer);
+  }
+  .site-header[data-hidden="true"]:not(:focus-within) {
+    transform: translateY(-100%);
+    transition-duration: 350ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .site-header__bar {
+    margin-inline: auto;
+    display: flex;
+    max-width: 1280px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 0.5rem;
+    transition:
+      max-width 400ms var(--ease-out),
+      background-color 400ms var(--ease-out),
+      border-color 400ms var(--ease-out);
+  }
+  .site-header[data-scrolled="true"] .site-header__bar {
+    max-width: 980px;
+    background-color: var(--bg);
+    border-color: var(--fg-faint);
+  }
+
+  /* Hero: entrada em sequência só com CSS (aparece sem esperar o JavaScript, bom para o LCP). */
+  .hero-item {
+    animation: hero-in 500ms var(--ease-out) both;
+    animation-delay: calc(100ms + var(--i, 0) * 70ms);
+  }
+
+  /* 404 segue a referência: sem header, footer nem menu inferior. */
+  body:has([data-page="not-found"]) :is(.site-header, .site-footer, .mobile-nav) {
+    display: none;
+  }
+
+  /* Modal de projeto: <dialog> em tela cheia. */
+  .project-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 400ms var(--ease-drawer),
+      transform 400ms var(--ease-drawer);
+  }
+  .project-modal[data-closing] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition-duration: 250ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .project-modal::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    transition: opacity 300ms ease;
+  }
+  .project-modal[data-closing]::backdrop {
+    opacity: 0;
+  }
+
+  /* Prosa dos cases em MDX. */
+  .mdx {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    line-height: 1.7;
+    color: var(--fg-smooth);
+  }
+  .mdx h2,
+  .mdx h3 {
+    margin-top: 1rem;
+    font-family: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.2;
+  }
+  .mdx h2 { font-size: 1.5rem; }
+  .mdx h3 { font-size: 1.25rem; }
+  .mdx strong { color: var(--fg); }
+  .mdx ul { list-style: disc; padding-left: 1.25rem; }
+  .mdx a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 4px; }
+}
+
+@starting-style {
+  .project-modal[open] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .project-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Política global: sem movimento animado; cor e opacidade continuam suaves. */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+  }
+  .hero-item {
+    animation-name: fade-in;
+  }
+  .project-modal,
+  .project-modal[data-closing] {
+    transform: none;
+  }
+}
