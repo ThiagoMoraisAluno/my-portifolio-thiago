@@ -43,8 +43,6 @@
   },
   "About": {
     "title": "Logic, product and code",
-    "badgeCode": "Code",
-    "badgeProduct": "Product",
     "photoAlt": "Thiago Morais at work",
     "p1": "I'm Thiago Morais, a fullstack developer. I build complete web products: from the database and APIs to the interface your customers use.",
     "p2": "I work with Next.js, React, TypeScript and Node.js, focused on performance, clean code and an experience that converts.",

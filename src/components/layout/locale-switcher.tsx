@@ -81,9 +81,10 @@ export function LocaleSwitcher() {
                 lang={LOCALE_META[locale].htmlLang}
                 aria-current={locale === current ? 'true' : undefined}
                 onClick={(event) => onSelect(event, locale)}
+                aria-label={t(locale)}
                 className="locale-switcher__item"
               >
-                {t(locale)}
+                {SHORT_LABEL[locale]}
                 <Flag locale={locale} className="size-3.5 shrink-0" />
               </Link>
             </li>
