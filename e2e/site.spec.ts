@@ -107,3 +107,28 @@ test('unknown path returns a localized 404 without the site header', async ({ pa
   await expect(page.getByText("This page doesn't exist or has moved.")).toBeVisible();
   await expect(page.locator('.site-header')).toBeHidden();
 });
+
+test('switching language on a full project page stays on the full page', async ({ page }) => {
+  await page.goto('/pt/projetos/projeto-exemplo');
+  await page.getByRole('button', { name: /Idioma/ }).click();
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/projetos\/projeto-exemplo$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Sample project' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('hovering the header logo reveals the brand name', async ({ page }) => {
+  await page.goto('/pt');
+  const wordmark = page.locator('.site-header .logo-wordmark');
+  await expect(wordmark).toHaveText('thicodestudio.');
+  await expect(wordmark).toHaveCSS('opacity', '0');
+  await page.locator('.site-header .logo-link').hover();
+  await expect(wordmark).toHaveCSS('opacity', '1');
+});
+
+test('the project modal uses the project title and the real canonical', async ({ page }) => {
+  await page.goto('/pt');
+  await page.getByRole('link', { name: /Projeto exemplo/ }).first().click();
+  await expect(page.getByRole('dialog', { name: 'Projeto exemplo' })).toBeVisible();
+  await expect(page).toHaveTitle(/^Projeto exemplo/);
+});

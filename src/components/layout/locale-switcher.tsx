@@ -2,7 +2,6 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter as useNextRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { localeHref } from '@/i18n/locale-href';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -12,7 +11,6 @@ export function LocaleSwitcher() {
   const t = useTranslations('Locale');
   const current = useLocale();
   const pathname = usePathname();
-  const nextRouter = useNextRouter();
   const listId = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,14 +34,15 @@ export function LocaleSwitcher() {
     };
   }, [open]);
 
+  // Troca de idioma com navegação de documento inteiro: a navegação client-side envia o header
+  // Next-Url da página atual e o rewrite da rota interceptada (@modal) reaproveita o locale antigo,
+  // abrindo o modal em PT por cima de /en/projetos/[slug]. Também preserva o hash (/en#secao).
   const onSelect = (event: MouseEvent<HTMLAnchorElement>, locale: Locale) => {
     setOpen(false);
-    const { hash } = window.location;
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
-    if (hash && !modified) {
-      event.preventDefault();
-      nextRouter.replace(localeHref(pathname, locale, hash), { scroll: false });
-    }
+    if (modified) return;
+    event.preventDefault();
+    window.location.replace(localeHref(pathname, locale, window.location.hash));
   };
 
   return (
