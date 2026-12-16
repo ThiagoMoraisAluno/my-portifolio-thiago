@@ -631,24 +631,25 @@ html {
 
 /* Personagens do Sobre, com os mesmos tempos e curvas da referência. Só com movimento permitido. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Sentado, balança apoiado na base; o que pula flutua para cima e para baixo. */
   .about-logic {
-    transform-origin: 60% 30%;
-    animation: about-sway 2s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite alternate both;
+    transform-origin: 50% 95%;
+    animation: about-sway 2s ease-in-out infinite alternate both;
   }
   .about-creativity {
-    animation: about-float 1s ease-in-out infinite alternate both;
+    animation: about-float 1.4s ease-in-out infinite alternate both;
   }
 }
 
 @keyframes about-sway {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(4deg); }
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
 }
 
 /* 8px e -24px sobre um personagem de 168px na referência, em % da altura para acompanhar o tamanho. */
 @keyframes about-float {
-  from { transform: translateY(4.8%); }
-  to { transform: translateY(-14.3%); }
+  from { transform: translateY(3%); }
+  to { transform: translateY(-6%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
