@@ -6,6 +6,10 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { localeHref } from '@/i18n/locale-href';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LOCALE_META, routing, type Locale } from '@/i18n/routing';
+import { Flag } from '@/components/ui/flag';
+
+// Rótulo curto do botão, como na referência (POR / ENG).
+const SHORT_LABEL: Record<Locale, string> = { pt: 'POR', en: 'ENG' };
 
 export function LocaleSwitcher() {
   const t = useTranslations('Locale');
@@ -39,6 +43,12 @@ export function LocaleSwitcher() {
   // abrindo o modal em PT por cima de /en/projetos/[slug]. Também preserva o hash (/en#secao).
   const onSelect = (event: MouseEvent<HTMLAnchorElement>, locale: Locale) => {
     setOpen(false);
+    // O menu abre por cima do botão (como na referência): clicar no idioma atual só fecha.
+    if (locale === current) {
+      event.preventDefault();
+      buttonRef.current?.focus();
+      return;
+    }
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
     if (modified) return;
     event.preventDefault();
@@ -46,7 +56,7 @@ export function LocaleSwitcher() {
   };
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="locale-switcher">
       <button
         ref={buttonRef}
         type="button"
@@ -54,34 +64,32 @@ export function LocaleSwitcher() {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-10 items-center gap-1 rounded-full border border-fg-faint px-3 font-label text-sm uppercase transition-transform duration-120 ease-out hover:border-primary active:scale-95"
+        className="locale-switcher__button"
       >
-        {current}
-        <ChevronDown className="size-4" aria-hidden />
+        {SHORT_LABEL[current as Locale]}
+        <ChevronDown className="size-3.5" strokeWidth={3} aria-hidden />
       </button>
-      <ul
-        id={listId}
-        data-open={open}
-        inert={!open}
-        className="absolute right-0 top-full mt-2 min-w-36 origin-top-right rounded-xl border border-fg-faint bg-bg p-1 shadow-lg transition-[opacity,scale] duration-180 ease-out data-[open=false]:pointer-events-none data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=false]:duration-120"
-      >
-        {routing.locales.map((locale) => (
-          <li key={locale}>
-            <Link
-              href={pathname}
-              locale={locale}
-              replace
-              prefetch={false}
-              lang={LOCALE_META[locale].htmlLang}
-              aria-current={locale === current ? 'true' : undefined}
-              onClick={(event) => onSelect(event, locale)}
-              className="block rounded-lg px-3 py-2 text-sm hover:bg-fg-faint aria-[current=true]:font-semibold dark:aria-[current=true]:text-primary"
-            >
-              {t(locale)}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div id={listId} data-open={open} inert={!open} className="locale-switcher__menu">
+        <ul>
+          {routing.locales.map((locale) => (
+            <li key={locale} data-active={locale === current || undefined}>
+              <Link
+                href={pathname}
+                locale={locale}
+                replace
+                prefetch={false}
+                lang={LOCALE_META[locale].htmlLang}
+                aria-current={locale === current ? 'true' : undefined}
+                onClick={(event) => onSelect(event, locale)}
+                className="locale-switcher__item"
+              >
+                {t(locale)}
+                <Flag locale={locale} className="size-3.5 shrink-0" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
