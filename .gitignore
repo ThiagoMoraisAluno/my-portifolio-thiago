@@ -23,3 +23,9 @@ test-results/
 .vercel/
 .DS_Store
 *.log
+
+# velite assets
+public/static/
+
+# local Claude Code settings
+.claude/settings.local.json

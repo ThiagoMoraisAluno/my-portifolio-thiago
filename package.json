@@ -1,0 +1,43 @@
+{
+  "name": "my-portifolio-thiago",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "content": "velite build",
+    "lint": "eslint .",
+    "typecheck": "velite build && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "placeholders": "node scripts/make-placeholders.mjs"
+  },
+  "dependencies": {
+    "embla-carousel-react": "^8.6.0",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.93.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.2",
+    "next-intl": "^4.17.3",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "velite": "^0.4.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
