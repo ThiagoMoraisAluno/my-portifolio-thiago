@@ -17,14 +17,16 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
           <div className="hero-item flex flex-col gap-4" style={step(0)}>
-            <Image
-              src="/images/avatar.png"
-              alt={t('avatarAlt')}
-              width={72}
-              height={72}
-              loading="eager"
-              className="size-18 rounded-full border-2 border-fg object-cover"
-            />
+            <AnchorLink anchor="sobre" aria-label={t('aboutLink')} className="hero-avatar">
+              <Image
+                src="/images/avatar.png"
+                alt={t('avatarAlt')}
+                width={72}
+                height={72}
+                loading="eager"
+                className="size-full object-cover"
+              />
+            </AnchorLink>
             <p className="font-label text-2xl uppercase leading-tight">{t('greeting')}</p>
           </div>
 

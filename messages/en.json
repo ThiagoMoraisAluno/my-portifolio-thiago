@@ -28,7 +28,8 @@
     "titleLine1": "Fullstack Developer",
     "titleLine2": "& Web Product Builder",
     "cta": "My services",
-    "avatarAlt": "Photo of Thiago Morais"
+    "avatarAlt": "Photo of Thiago Morais",
+    "aboutLink": "About me"
   },
   "Works": {
     "title": "Latest works",
