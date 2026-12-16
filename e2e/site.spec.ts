@@ -132,3 +132,16 @@ test('the project modal uses the project title and the real canonical', async ({
   await expect(page.getByRole('dialog', { name: 'Projeto exemplo' })).toBeVisible();
   await expect(page).toHaveTitle(/^Projeto exemplo/);
 });
+
+test('closing the modal after using a section link returns to a usable page', async ({ page }) => {
+  await page.goto('/pt');
+  await page.locator('.site-header').getByRole('link', { name: 'Projetos' }).click();
+  await expect(page).toHaveURL(/\/pt#projetos$/);
+  await page.getByRole('link', { name: /Projeto exemplo/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Projeto exemplo' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/pt#projetos$/);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
+});

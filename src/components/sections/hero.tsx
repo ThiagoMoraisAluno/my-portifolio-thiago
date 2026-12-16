@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
+import { AnchorLink } from '@/components/motion/anchor-link';
 import { buttonClasses, buttonIconClasses } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 
@@ -37,10 +38,10 @@ export function Hero() {
               </span>
             </h1>
             <div className="hero-item mt-10" style={step(3)}>
-              <a href="#servicos" className={buttonClasses()}>
+              <AnchorLink anchor="servicos" className={buttonClasses()}>
                 {t('cta')}
                 <ArrowRight className={buttonIconClasses} aria-hidden />
-              </a>
+              </AnchorLink>
             </div>
           </div>
         </div>

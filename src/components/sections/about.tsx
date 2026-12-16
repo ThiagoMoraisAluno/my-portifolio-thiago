@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { FaLinkedin } from 'react-icons/fa6';
+import { AnchorLink } from '@/components/motion/anchor-link';
 import { Reveal } from '@/components/motion/reveal';
 import { buttonClasses, buttonIconClasses } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -73,10 +74,10 @@ export function About() {
             ))}
           </ul>
           <div className="mt-12 flex flex-wrap justify-center gap-6">
-            <a href="#contato" className={buttonClasses()}>
+            <AnchorLink anchor="contato" className={buttonClasses()}>
               {t('contact')}
               <ArrowRight className={buttonIconClasses} aria-hidden />
-            </a>
+            </AnchorLink>
             <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
               <FaLinkedin className="size-5" aria-hidden />
               {t('linkedin')}

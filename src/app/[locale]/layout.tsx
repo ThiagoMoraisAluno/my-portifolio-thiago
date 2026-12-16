@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { AnchorLink } from '@/components/motion/anchor-link';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { MobileNav } from '@/components/layout/mobile-nav';
@@ -56,11 +57,11 @@ export default async function LocaleLayout({ children, modal, params }: Props) {
         </noscript>
         <NextIntlClientProvider>
           <Providers>
-            <a href="#conteudo" className="skip-link">
+            <AnchorLink anchor="conteudo" focusTarget className="skip-link">
               {t('skip')}
-            </a>
+            </AnchorLink>
             <Header />
-            <main id="conteudo">{children}</main>
+            <main id="conteudo" tabIndex={-1} className="outline-none">{children}</main>
             <Footer />
             <MobileNav />
             {modal}
