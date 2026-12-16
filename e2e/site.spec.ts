@@ -18,13 +18,13 @@ test('root redirects to the default locale', async ({ page }) => {
 test('home renders in Portuguese', async ({ page }) => {
   await page.goto('/pt');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Desenvolvedor Fullstack');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Arquiteto de Software');
 });
 
 test('home renders in English', async ({ page }) => {
   await page.goto('/en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Fullstack Developer');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Software Architect');
 });
 
 test('switching language keeps the current page', async ({ page }) => {

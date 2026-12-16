@@ -87,6 +87,8 @@ html {
   --fg-faint: rgba(251, 251, 255, 0.1);
   --focus: #8aed13;
   --header-offset: 7rem;
+  /* Fim do degradê do título do hero (lavanda, como na referência). */
+  --hero-accent: #c3c6e8;
 }
 
 .light {
@@ -96,6 +98,7 @@ html {
   --fg-faint: rgba(12, 28, 37, 0.1);
   /* Verde sobre #fafafa não atinge 3:1, então no claro o anel de foco é escuro. */
   --focus: #131315;
+  --hero-accent: #4a4f8c;
 }
 
 @layer base {
@@ -399,6 +402,14 @@ html {
   .hero-item {
     animation: hero-in 500ms var(--ease-out) both;
     animation-delay: calc(100ms + var(--i, 0) * 70ms);
+  }
+
+  /* Título do hero: degradê horizontal da cor do texto para a lavanda. */
+  .hero-gradient-text {
+    background-image: linear-gradient(90deg, var(--fg) 35%, var(--hero-accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
 
   /* 404 segue a referência: sem header, footer nem menu inferior. */

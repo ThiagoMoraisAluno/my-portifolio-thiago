@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "Thiago Morais — Fullstack Developer",
+    "title": "Thiago Morais — Software Architect & Creative Dev.",
     "description": "Custom landing pages, websites, web systems and automations. From the database to the interface.",
-    "jobTitle": "Fullstack Developer"
+    "jobTitle": "Software Architect"
   },
   "Nav": {
     "label": "Main navigation",
@@ -25,8 +25,8 @@
   },
   "Hero": {
     "greeting": "Hi, I'm Thiago Morais",
-    "titleLine1": "Fullstack Developer",
-    "titleLine2": "& Web Product Builder",
+    "titleLine1": "Software Architect",
+    "titleLine2": "& Creative Dev.",
     "cta": "My services",
     "avatarAlt": "Photo of Thiago Morais",
     "aboutLink": "About me"
@@ -44,7 +44,7 @@
   "About": {
     "title": "Logic, product and code",
     "photoAlt": "Thiago Morais at work",
-    "p1": "I'm Thiago Morais, a fullstack developer. I build complete web products: from the database and APIs to the interface your customers use.",
+    "p1": "I'm Thiago Morais, a software architect and creative dev. I build complete web products: from the database and APIs to the interface your customers use.",
     "p2": "I work with Next.js, React, TypeScript and Node.js, focused on performance, clean code and an experience that converts.",
     "p3": "If you need a landing page, a website, a system or an automation that takes manual work off your day, let's talk.",
     "toolsLabel": "Tools and stacks",

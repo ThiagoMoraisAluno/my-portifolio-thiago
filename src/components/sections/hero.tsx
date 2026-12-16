@@ -32,10 +32,10 @@ export function Hero() {
 
           <div>
             <h1 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-tight">
-              <span className="hero-item block" style={step(1)}>
+              <span className="hero-item hero-gradient-text block w-fit" style={step(1)}>
                 {t('titleLine1')}
               </span>
-              <span className="hero-item block" style={step(2)}>
+              <span className="hero-item hero-gradient-text block w-fit" style={step(2)}>
                 {t('titleLine2')}
               </span>
             </h1>
