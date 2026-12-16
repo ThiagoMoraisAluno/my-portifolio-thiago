@@ -187,6 +187,44 @@ html {
     border-color: var(--fg-faint);
   }
 
+  /* Botão de tema: balão que sobe no hover/foco, igual à referência (ponta virada para o botão). */
+  .theme-toggle__bubble {
+    position: absolute;
+    top: -14px;
+    left: -24px;
+    display: grid;
+    width: 36px;
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 4px;
+    border: 1px solid var(--bg);
+    border-radius: 50% 50% 0;
+    background-color: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-mohave), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.5rem;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 400ms var(--ease-out),
+      top 400ms var(--ease-out);
+  }
+
+  .theme-toggle:focus-visible .theme-toggle__bubble {
+    opacity: 1;
+    top: -28px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover .theme-toggle__bubble {
+      opacity: 1;
+      top: -28px;
+    }
+  }
+
   /* Nome da marca: surge ao lado do símbolo no hover (igual à referência); no celular fica sempre visível. */
   .logo-link {
     position: relative;

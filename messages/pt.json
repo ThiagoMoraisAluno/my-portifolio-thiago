@@ -14,7 +14,9 @@
     "skip": "Pular para o conteúdo"
   },
   "Theme": {
-    "toggle": "Alternar tema claro e escuro"
+    "toggle": "Alternar tema claro e escuro",
+    "light": "Modo claro",
+    "dark": "Modo escuro"
   },
   "Locale": {
     "label": "Idioma",

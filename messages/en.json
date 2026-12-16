@@ -14,7 +14,9 @@
     "skip": "Skip to content"
   },
   "Theme": {
-    "toggle": "Toggle light and dark theme"
+    "toggle": "Toggle light and dark theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
   },
   "Locale": {
     "label": "Language",
