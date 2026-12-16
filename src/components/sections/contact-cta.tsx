@@ -14,7 +14,7 @@ export function ContactCta() {
     <section id="contato" className="bg-primary py-28 text-ink [--focus:#131315]">
       <Container>
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
-          <Logo className="size-20 motion-safe:animate-rotate" />
+          <Logo variant="mono" className="size-20 motion-safe:animate-rotate" />
           <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-tight">{t('title')}</h2>
           <p className="text-lg">{t('description')}</p>
           <a href={mailtoUrl} className={buttonClasses('inverse', 'mt-4')}>

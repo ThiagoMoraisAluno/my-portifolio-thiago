@@ -1,6 +1,11 @@
+const PRODUCTION_URL = 'https://thicodestudio.com.br';
+
+// Ordem: variável explícita; domínio próprio no deploy de produção da Vercel; nos previews, a URL
+// de produção do projeto na Vercel; localhost no desenvolvimento.
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, '');
+  if (process.env.VERCEL_ENV === 'production') return PRODUCTION_URL;
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return `https://${vercel}`;
   return 'http://localhost:3000';

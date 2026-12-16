@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Logo } from '@/components/ui/logo';
+import { Logo, Wordmark } from '@/components/ui/logo';
 import { useHeaderState } from '@/hooks/use-header-state';
 import { LocaleSwitcher } from './locale-switcher';
 import { NAV_ITEMS } from './nav-items';
@@ -18,8 +18,9 @@ export function Header() {
   return (
     <header className="site-header" data-hidden={hidden} data-scrolled={scrolled}>
       <div className="site-header__bar">
-        <SectionLink anchor="inicio" aria-label={t('home')} className="text-fg">
+        <SectionLink anchor="inicio" aria-label={t('home')} className="logo-link text-fg">
           <Logo className="size-10" />
+          <Wordmark />
         </SectionLink>
 
         <nav aria-label={t('label')} className="hidden md:block">
