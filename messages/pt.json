@@ -1,0 +1,114 @@
+{
+  "Metadata": {
+    "title": "Thiago Morais — Desenvolvedor Fullstack",
+    "description": "Landing pages, sites, sistemas web e automações sob medida. Do banco de dados à interface.",
+    "jobTitle": "Desenvolvedor Fullstack"
+  },
+  "Nav": {
+    "label": "Navegação principal",
+    "home": "Início",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "services": "Serviços",
+    "contact": "Contato",
+    "skip": "Pular para o conteúdo"
+  },
+  "Theme": {
+    "toggle": "Alternar tema claro e escuro"
+  },
+  "Locale": {
+    "label": "Idioma",
+    "pt": "Português",
+    "en": "English"
+  },
+  "Hero": {
+    "greeting": "Olá, sou Thiago Morais",
+    "titleLine1": "Desenvolvedor Fullstack",
+    "titleLine2": "& Criador de Produtos Web",
+    "cta": "Meus serviços",
+    "avatarAlt": "Foto de Thiago Morais"
+  },
+  "Works": {
+    "title": "Últimos trabalhos",
+    "seeMore": "Ver mais",
+    "previous": "Projetos anteriores",
+    "next": "Próximos projetos",
+    "goTo": "Ir para o grupo {index}"
+  },
+  "Stack": {
+    "label": "Tecnologias que uso"
+  },
+  "About": {
+    "title": "Lógica, produto e código",
+    "badgeCode": "Código",
+    "badgeProduct": "Produto",
+    "photoAlt": "Thiago Morais trabalhando",
+    "p1": "Sou Thiago Morais, desenvolvedor fullstack. Construo produtos web completos: do banco de dados e das APIs até a interface que o seu cliente usa.",
+    "p2": "Trabalho com Next.js, React, TypeScript e Node.js, com foco em performance, código limpo e uma experiência que converte.",
+    "p3": "Se você precisa de uma landing page, um site, um sistema ou uma automação que tire trabalho manual do seu dia, vamos conversar.",
+    "toolsLabel": "Ferramentas e stacks",
+    "contact": "Contato",
+    "linkedin": "LinkedIn"
+  },
+  "Services": {
+    "label": "Serviços",
+    "title": "Transformo ideias em produtos digitais que funcionam",
+    "description": "Seja uma página para vender, um site institucional ou um sistema sob medida, eu cuido do planejamento ao deploy.",
+    "landing": {
+      "title": "Landing pages",
+      "description": "Páginas focadas em conversão, rápidas e prontas para anúncios e SEO.",
+      "item1": "Estrutura pensada para conversão",
+      "item2": "Integração com formulários e WhatsApp",
+      "item3": "Carregamento rápido"
+    },
+    "sites": {
+      "title": "Sites",
+      "description": "Sites institucionais com várias páginas, fáceis de manter e prontos para crescer.",
+      "item1": "Design responsivo",
+      "item2": "SEO técnico",
+      "item3": "Conteúdo fácil de atualizar"
+    },
+    "systems": {
+      "title": "Sistemas web",
+      "description": "Painéis, SaaS e áreas logadas com regras de negócio, banco de dados e APIs.",
+      "item1": "Autenticação e permissões",
+      "item2": "Banco de dados e APIs",
+      "item3": "Deploy e monitoramento"
+    },
+    "automations": {
+      "title": "Automações",
+      "description": "Integrações e rotinas que eliminam tarefas manuais e conectam as suas ferramentas.",
+      "item1": "Integração entre sistemas",
+      "item2": "Bots e notificações",
+      "item3": "Relatórios automáticos"
+    }
+  },
+  "Contact": {
+    "title": "Vamos fazer acontecer!",
+    "description": "Do primeiro rascunho ao produto no ar. Me conta a sua ideia e vamos tirar o seu projeto do papel.",
+    "cta": "Entrar em contato",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp"
+  },
+  "Footer": {
+    "credit": "Desenvolvido por Thiago Morais"
+  },
+  "Projects": {
+    "title": "Projetos",
+    "description": "Uma seleção de projetos que mostram como transformo problemas em produtos digitais.",
+    "close": "Fechar",
+    "client": "Cliente",
+    "year": "Ano",
+    "live": "Ver projeto no ar",
+    "repo": "Ver código",
+    "back": "Voltar aos projetos"
+  },
+  "NotFound": {
+    "title": "Erro 404",
+    "subtitle": "Página não encontrada",
+    "description": "Essa página não existe ou mudou de endereço.",
+    "cta": "Voltar ao início"
+  }
+}

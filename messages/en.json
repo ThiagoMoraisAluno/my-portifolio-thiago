@@ -1,0 +1,114 @@
+{
+  "Metadata": {
+    "title": "Thiago Morais — Fullstack Developer",
+    "description": "Custom landing pages, websites, web systems and automations. From the database to the interface.",
+    "jobTitle": "Fullstack Developer"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "skip": "Skip to content"
+  },
+  "Theme": {
+    "toggle": "Toggle light and dark theme"
+  },
+  "Locale": {
+    "label": "Language",
+    "pt": "Português",
+    "en": "English"
+  },
+  "Hero": {
+    "greeting": "Hi, I'm Thiago Morais",
+    "titleLine1": "Fullstack Developer",
+    "titleLine2": "& Web Product Builder",
+    "cta": "My services",
+    "avatarAlt": "Photo of Thiago Morais"
+  },
+  "Works": {
+    "title": "Latest works",
+    "seeMore": "See more",
+    "previous": "Previous projects",
+    "next": "Next projects",
+    "goTo": "Go to group {index}"
+  },
+  "Stack": {
+    "label": "Technologies I use"
+  },
+  "About": {
+    "title": "Logic, product and code",
+    "badgeCode": "Code",
+    "badgeProduct": "Product",
+    "photoAlt": "Thiago Morais at work",
+    "p1": "I'm Thiago Morais, a fullstack developer. I build complete web products: from the database and APIs to the interface your customers use.",
+    "p2": "I work with Next.js, React, TypeScript and Node.js, focused on performance, clean code and an experience that converts.",
+    "p3": "If you need a landing page, a website, a system or an automation that takes manual work off your day, let's talk.",
+    "toolsLabel": "Tools and stacks",
+    "contact": "Contact",
+    "linkedin": "LinkedIn"
+  },
+  "Services": {
+    "label": "Services",
+    "title": "I turn ideas into digital products that work",
+    "description": "Whether it's a page that sells, a company website or a custom system, I handle it from planning to deploy.",
+    "landing": {
+      "title": "Landing pages",
+      "description": "Conversion-focused pages, fast and ready for ads and SEO.",
+      "item1": "Structure built to convert",
+      "item2": "Forms and WhatsApp integration",
+      "item3": "Fast loading"
+    },
+    "sites": {
+      "title": "Websites",
+      "description": "Multi-page company websites, easy to maintain and ready to grow.",
+      "item1": "Responsive design",
+      "item2": "Technical SEO",
+      "item3": "Easy content updates"
+    },
+    "systems": {
+      "title": "Web systems",
+      "description": "Dashboards, SaaS and logged-in areas with business rules, databases and APIs.",
+      "item1": "Authentication and permissions",
+      "item2": "Databases and APIs",
+      "item3": "Deploy and monitoring"
+    },
+    "automations": {
+      "title": "Automations",
+      "description": "Integrations and routines that remove manual tasks and connect your tools.",
+      "item1": "System integrations",
+      "item2": "Bots and notifications",
+      "item3": "Automated reports"
+    }
+  },
+  "Contact": {
+    "title": "Let's make it happen!",
+    "description": "From the first sketch to a live product. Tell me your idea and let's get your project off the ground.",
+    "cta": "Get in touch",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp"
+  },
+  "Footer": {
+    "credit": "Designed and built by Thiago Morais"
+  },
+  "Projects": {
+    "title": "Projects",
+    "description": "A selection of projects that show how I turn problems into digital products.",
+    "close": "Close",
+    "client": "Client",
+    "year": "Year",
+    "live": "See it live",
+    "repo": "See the code",
+    "back": "Back to projects"
+  },
+  "NotFound": {
+    "title": "404 Error",
+    "subtitle": "Page not found",
+    "description": "This page doesn't exist or has moved.",
+    "cta": "Back to home"
+  }
+}
