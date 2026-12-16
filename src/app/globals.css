@@ -3,7 +3,11 @@
 /* O plano e o spec em docs/ têm nomes de classes; não devem gerar CSS. */
 @source not "../../docs";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(:root:not(.light), :root:not(.light) *));
+
+html {
+  scrollbar-gutter: stable;
+}
 
 @theme static {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -153,14 +157,16 @@
     top: 0;
     z-index: 50;
     padding: 1.5rem 1rem;
+    pointer-events: none;
     transition: transform 500ms var(--ease-drawer);
   }
-  .site-header[data-hidden="true"]:not(:focus-within) {
+  .site-header[data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
     transition-duration: 350ms;
     transition-timing-function: var(--ease-out);
   }
   .site-header__bar {
+    pointer-events: auto;
     margin-inline: auto;
     display: flex;
     max-width: 1280px;
