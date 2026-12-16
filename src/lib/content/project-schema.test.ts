@@ -17,19 +17,20 @@ const valid = {
 
 const accepts = (data: unknown) => schema.safeParse(data).success;
 
+const without = (key: keyof typeof valid) =>
+  Object.fromEntries(Object.entries(valid).filter(([name]) => name !== key));
+
 describe('project frontmatter schema', () => {
   it('accepts a complete project', () => {
     expect(accepts(valid)).toBe(true);
   });
 
   it('accepts a project without live and repository links', () => {
-    const { liveUrl: _liveUrl, ...withoutLinks } = valid;
-    expect(accepts(withoutLinks)).toBe(true);
+    expect(accepts(without('liveUrl'))).toBe(true);
   });
 
   it('rejects a project without title', () => {
-    const { title: _title, ...withoutTitle } = valid;
-    expect(accepts(withoutTitle)).toBe(false);
+    expect(accepts(without('title'))).toBe(false);
   });
 
   it('rejects an empty tag list', () => {
