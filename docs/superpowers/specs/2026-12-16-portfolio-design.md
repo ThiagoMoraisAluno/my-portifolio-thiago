@@ -236,3 +236,21 @@ Não bloqueiam a implementação; entram como placeholder marcado:
 - Título do hero, bio (PT/EN), descrições dos 4 serviços.
 - E-mail, número de WhatsApp, URLs de LinkedIn, GitHub e Instagram.
 - 1–3 projetos com textos e imagens.
+- Domínio final (candidato: `thiagomorais.com`). Enquanto não houver, a URL canônica usa o domínio de produção da Vercel.
+
+## 14. Ajustes após a revisão do plano
+
+Revisão técnica (fe-frontend) e auditoria (regis-revisa) do plano de implementação levaram a estes ajustes. Prevalecem sobre as seções anteriores onde houver conflito.
+
+1. **Imagens dos projetos** ficam ao lado do MDX (`content/projects/<slug>/`), não em `public/projects/`. O Velite as copia para `public/static/` com largura, altura e `blurDataURL`.
+2. **Ícones de marca** (tecnologias e redes) vêm do `react-icons`: o `lucide-react` 1.x não tem mais marcas e o `simple-icons` não tem LinkedIn.
+3. **Stack e redes** ficam em `lib/stack.ts` e `lib/social.ts`, não em `site-config.ts`.
+4. **Anel de foco** escuro no tema claro e no bloco verde de contato (verde sobre fundo claro ou verde não tem contraste). Primary no restante do tema escuro.
+5. **Modal** animado em CSS (`@starting-style`, `::backdrop`), não em Motion (§5.4).
+6. **Entrada do hero** em CSS, não em Motion (§5.4): o título aparece sem esperar o JavaScript, protegendo o LCP. Motion segue no reveal das seções.
+7. **404** igual à referência: sem header/footer, título tremendo continuamente (para com movimento reduzido), gerada sob demanda para caminhos desconhecidos. É a única rota não pré-gerada; o restante segue estático (§1, §4.4).
+8. **Card de projeto** igual à referência: `summary` como título, nome do projeto em caixa alta e tags; o cliente aparece só no detalhe (§3.1, §4.3).
+9. **URL do site**: `NEXT_PUBLIC_SITE_URL`; sem ela, o domínio de produção da Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+10. **Tema sem JavaScript**: tokens do escuro em `:root` e do claro em `.light`, para o site abrir escuro mesmo sem JS.
+11. **Schema estrito**: frontmatter inválido derruba o build (`strict` do Velite); `liveUrl`/`repoUrl` só aceitam `https://`.
+12. **Organização**: `globals.css` em `src/app/`; botão como função de classes (`buttonClasses`), não componente.
