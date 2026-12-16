@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { Footer } from '@/components/layout/footer';
+import { Header } from '@/components/layout/header';
+import { MobileNav } from '@/components/layout/mobile-nav';
 import { Providers } from '@/components/providers';
 import { LOCALE_META, routing } from '@/i18n/routing';
 import { buildOpenGraph } from '@/lib/seo';
@@ -56,7 +59,10 @@ export default async function LocaleLayout({ children, params }: Props) {
             <a href="#conteudo" className="skip-link">
               {t('skip')}
             </a>
+            <Header />
             <main id="conteudo">{children}</main>
+            <Footer />
+            <MobileNav />
           </Providers>
         </NextIntlClientProvider>
       </body>
