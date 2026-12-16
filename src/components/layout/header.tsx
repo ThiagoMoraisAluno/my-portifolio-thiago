@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="site-header" data-hidden={hidden} data-scrolled={scrolled}>
       <div className="site-header__bar">
-        <SectionLink anchor="inicio" aria-label={t('home')} className="logo-link text-fg">
+        <SectionLink anchor="inicio" aria-label={`thicodestudio, ${t('home')}`} className="logo-link text-fg">
           <Logo className="size-10" />
           <Wordmark />
         </SectionLink>
