@@ -236,7 +236,7 @@ Não bloqueiam a implementação; entram como placeholder marcado:
 - Título do hero, bio (PT/EN), descrições dos 4 serviços.
 - E-mail, número de WhatsApp, URLs de LinkedIn, GitHub e Instagram.
 - 1–3 projetos com textos e imagens.
-- Domínio final (candidato: `thiagomorais.com`). Enquanto não houver, a URL canônica usa o domínio de produção da Vercel.
+- ~~Domínio final~~: definido, `thicodestudio.com.br` (ver §14 item 9).
 
 ## 14. Ajustes após a revisão do plano
 
@@ -250,7 +250,10 @@ Revisão técnica (fe-frontend) e auditoria (regis-revisa) do plano de implement
 6. **Entrada do hero** em CSS, não em Motion (§5.4): o título aparece sem esperar o JavaScript, protegendo o LCP. Motion segue no reveal das seções.
 7. **404** igual à referência: sem header/footer, título tremendo continuamente (para com movimento reduzido), gerada sob demanda para caminhos desconhecidos. É a única rota não pré-gerada; o restante segue estático (§1, §4.4).
 8. **Card de projeto** igual à referência: `summary` como título, nome do projeto em caixa alta e tags; o cliente aparece só no detalhe (§3.1, §4.3).
-9. **URL do site**: `NEXT_PUBLIC_SITE_URL`; sem ela, o domínio de produção da Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+9. **URL do site**: `NEXT_PUBLIC_SITE_URL`; sem ela, `https://thicodestudio.com.br` no deploy de produção da Vercel (`VERCEL_ENV=production`); nos previews, `VERCEL_PROJECT_PRODUCTION_URL`; local, `http://localhost:3000`.
 10. **Tema sem JavaScript**: tokens do escuro em `:root` e do claro em `.light`, para o site abrir escuro mesmo sem JS.
 11. **Schema estrito**: frontmatter inválido derruba o build (`strict` do Velite); `liveUrl`/`repoUrl` só aceitam `https://`.
 12. **Organização**: `globals.css` em `src/app/`; botão como função de classes (`buttonClasses`), não componente.
+13. **Marca**: logo do Thiago (símbolo) no header, no bloco de contato (versão monocromática, girando) e como favicon. A parte clara do símbolo segue o tema via máscara com `currentColor`; a verde é a imagem original. No hover da logo do header aparece o nome `thicodestudio.` (`code` e o ponto em `primary`), subindo com fade como na referência; no celular (≤ 640px) fica sempre visível.
+14. **Troca de idioma com navegação de documento inteiro** (`location.replace`, preserva o hash): a navegação client-side envia o header `Next-Url` da página atual e o rewrite da rota interceptada abria o modal no idioma antigo por cima de `/en/projetos/[slug]`.
+15. **Limitações aceitas do Next 16**: (a) a 404 sob demanda chega como shell de erro (`<html id="__next_error__">`, status 404, `noindex`) e é montada no cliente; sem JavaScript fica em branco. (b) A URL interna `/{locale}/(.)projetos/{slug}` responde 200 se digitada; tem os mesmos metadados e canonical da página real, então não gera conteúdo duplicado indexável.
