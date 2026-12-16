@@ -1,15 +1,12 @@
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ProjectDetail } from '@/components/project/project-detail';
 import { Container } from '@/components/ui/container';
 import { Link } from '@/i18n/navigation';
-import { routing } from '@/i18n/routing';
 import { getProject, getProjectSlugs } from '@/lib/projects';
-import { buildAlternates, buildOpenGraph } from '@/lib/seo';
-import { siteConfig } from '@/lib/site-config';
+import { projectMetadata } from '@/lib/project-metadata';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -19,24 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-  const project = getProject(locale, slug);
-  if (!project) return {};
-  const path = `/projetos/${slug}`;
-  return {
-    title: project.title,
-    description: project.summary,
-    alternates: buildAlternates(siteConfig.url, locale, path),
-    openGraph: buildOpenGraph({
-      base: siteConfig.url,
-      siteName: siteConfig.name,
-      locale,
-      path,
-      title: `${project.title} · ${siteConfig.name}`,
-      description: project.summary,
-      image: project.cover.src,
-    }),
-  };
+  return projectMetadata(locale, slug);
 }
 
 export default async function ProjectPage({ params }: Props) {

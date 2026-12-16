@@ -14,6 +14,7 @@ export function ProjectModal({ children, closeLabel, labelledBy }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const closingRef = useRef(false);
+  const closeTimerRef = useRef<number | undefined>(undefined);
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
@@ -25,6 +26,7 @@ export function ProjectModal({ children, closeLabel, labelledBy }: Props) {
     getLenis()?.stop();
 
     return () => {
+      window.clearTimeout(closeTimerRef.current);
       getLenis()?.start();
       openerRef.current?.focus({ preventScroll: true });
     };
@@ -35,7 +37,7 @@ export function ProjectModal({ children, closeLabel, labelledBy }: Props) {
     closingRef.current = true;
     setClosing(true);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => router.back(), reduced ? 0 : CLOSE_MS);
+    closeTimerRef.current = window.setTimeout(() => router.back(), reduced ? 0 : CLOSE_MS);
   };
 
   return (
