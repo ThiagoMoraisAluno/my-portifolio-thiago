@@ -2,18 +2,21 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { useRouter as useNextRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
-import { routing, type Locale } from '@/i18n/routing';
+import { localeHref } from '@/i18n/locale-href';
+import { Link, usePathname } from '@/i18n/navigation';
+import { LOCALE_META, routing, type Locale } from '@/i18n/routing';
 
 export function LocaleSwitcher() {
   const t = useTranslations('Locale');
   const current = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
+  const nextRouter = useNextRouter();
   const listId = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -21,7 +24,9 @@ export function LocaleSwitcher() {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      if (rootRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
     };
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -34,15 +39,17 @@ export function LocaleSwitcher() {
   const onSelect = (event: MouseEvent<HTMLAnchorElement>, locale: Locale) => {
     setOpen(false);
     const { hash } = window.location;
-    if (hash) {
+    const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+    if (hash && !modified) {
       event.preventDefault();
-      router.replace(`${pathname}${hash}`, { locale });
+      nextRouter.replace(localeHref(pathname, locale, hash), { scroll: false });
     }
   };
 
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         aria-label={`${t('label')}: ${current.toUpperCase()}`}
         aria-expanded={open}
@@ -65,6 +72,7 @@ export function LocaleSwitcher() {
               href={pathname}
               locale={locale}
               replace
+              lang={LOCALE_META[locale].htmlLang}
               aria-current={locale === current ? 'true' : undefined}
               onClick={(event) => onSelect(event, locale)}
               className="block rounded-lg px-3 py-2 text-sm hover:bg-fg-faint aria-[current=true]:font-semibold dark:aria-[current=true]:text-primary"
