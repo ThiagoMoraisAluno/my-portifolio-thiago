@@ -14,14 +14,16 @@ function resolveSiteUrl(): string {
 export const siteConfig = {
   name: 'Thiago Morais',
   url: resolveSiteUrl(),
-  // PENDENTE (spec §13): e-mail de contato, WhatsApp (DDI+DDD+número, só dígitos) e perfis.
+  // PENDENTE (spec §13): e-mail de contato.
   email: 'contato@exemplo.com',
-  whatsapp: '5500000000000',
+  // DDI + DDD + número, só dígitos.
+  whatsapp: '5584992208894',
+  // Perfil ainda inexistente fica null: some dos ícones de contato e do JSON-LD.
   social: {
-    linkedin: 'https://www.linkedin.com/in/seu-usuario',
+    linkedin: 'https://www.linkedin.com/in/thiago-morais-cordeiro-978484218/',
     github: 'https://github.com/ThiagoMoraisAluno',
-    instagram: 'https://www.instagram.com/seu-usuario',
-  },
+    instagram: null,
+  } satisfies Record<string, string | null>,
 } as const;
 
 export const mailtoUrl = `mailto:${siteConfig.email}`;

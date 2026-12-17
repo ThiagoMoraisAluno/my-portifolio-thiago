@@ -11,7 +11,7 @@ export async function PersonJsonLd({ locale }: { locale: Locale }) {
     name: siteConfig.name,
     url: localizedUrl(siteConfig.url, locale),
     jobTitle: t('jobTitle'),
-    sameAs: Object.values(siteConfig.social),
+    sameAs: Object.values(siteConfig.social).filter((url) => url !== null),
   };
 
   return (
