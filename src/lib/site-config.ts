@@ -14,8 +14,7 @@ function resolveSiteUrl(): string {
 export const siteConfig = {
   name: 'Thiago Morais',
   url: resolveSiteUrl(),
-  // PENDENTE (spec §13): e-mail de contato.
-  email: 'contato@exemplo.com',
+  email: 'thiagoarquitetosoft@gmail.com',
   // DDI + DDD + número, só dígitos.
   whatsapp: '5584992208894',
   // Perfil ainda inexistente fica null: some dos ícones de contato e do JSON-LD.

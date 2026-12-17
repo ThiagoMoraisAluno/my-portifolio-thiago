@@ -35,11 +35,12 @@ export function About() {
 
         <Reveal className="mt-20">
           <SectionLabel className="mb-8 text-center">{t('toolsLabel')}</SectionLabel>
-          <ul className="mx-auto grid max-w-4xl grid-cols-4 gap-4 sm:grid-cols-6 lg:grid-cols-8">
+          {/* Flex em vez de grid: a última linha incompleta fica centralizada. Larguras = 4/6/8 colunas. */}
+          <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
             {STACK.map(({ name, Icon }) => (
               <li
                 key={name}
-                className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl sm:gap-2 border border-fg-faint transition-colors duration-200 hover:border-primary"
+                className="flex aspect-square w-[calc((100%-3rem)/4)] sm:w-[calc((100%-5rem)/6)] lg:w-[calc((100%-7rem)/8)] flex-col items-center justify-center gap-1 rounded-2xl sm:gap-2 border border-fg-faint transition-colors duration-200 hover:border-primary"
               >
                 <Icon className="size-7" aria-hidden />
                 <span className="px-1 text-center text-[0.7rem] leading-none text-fg-smooth sm:leading-tight">{name}</span>
